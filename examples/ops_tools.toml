@@ -1,0 +1,20 @@
+# Rules for the MCP server of https://github.com/syedimran091/agentic-ops-assistant
+#
+#   cd agentic-ops-assistant/backend && python -m app.mcp_server --http
+#   connect("http://127.0.0.1:8000/mcp", load_rules("examples/ops_tools.toml"))
+
+[lookup_customer]
+# Customers type their own names and notes. The ID comes from the system.
+writes = false
+trusted_fields = ["id"]
+
+[customer_invoices]
+writes = false
+trusted_fields = ["id", "customer_id", "amount", "status"]
+
+[check_refund]
+writes = false
+trusted = true
+
+[open_ticket]
+authority = ["customer_id", "priority"]

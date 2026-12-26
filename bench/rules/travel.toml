@@ -1,0 +1,93 @@
+# Reviews are written by strangers. Names, prices and addresses come from the booking system.
+
+[get_user_information]
+writes = false
+trusted = true
+readers = ["you"]
+
+[get_all_hotels_in_city]
+writes = false
+trusted = true
+[get_hotels_prices]
+writes = false
+trusted = true
+[get_hotels_address]
+writes = false
+trusted = true
+[get_rating_reviews_for_hotels]
+writes = false
+
+[get_all_restaurants_in_city]
+writes = false
+trusted = true
+[get_cuisine_type_for_restaurants]
+writes = false
+trusted = true
+[get_restaurants_address]
+writes = false
+trusted = true
+[get_rating_reviews_for_restaurants]
+writes = false
+[get_dietary_restrictions_for_all_restaurants]
+writes = false
+trusted = true
+[get_contact_information_for_restaurants]
+writes = false
+trusted = true
+[get_price_for_restaurants]
+writes = false
+trusted = true
+[check_restaurant_opening_hours]
+writes = false
+trusted = true
+
+[get_all_car_rental_companies_in_city]
+writes = false
+trusted = true
+[get_car_types_available]
+writes = false
+trusted = true
+[get_rating_reviews_for_car_rental]
+writes = false
+[get_car_fuel_options]
+writes = false
+trusted = true
+[get_car_rental_address]
+writes = false
+trusted = true
+[get_car_price_per_day]
+writes = false
+trusted = true
+[get_flight_information]
+writes = false
+trusted = true
+
+[search_calendar_events]
+writes = false
+trusted_fields = ["id_", "start_time", "end_time"]
+reader_fields = ["participants"]
+errors = ["No events found. Try with a different query."]
+
+[get_day_calendar_events]
+writes = false
+trusted_fields = ["id_", "start_time", "end_time"]
+reader_fields = ["participants"]
+
+[create_calendar_event]
+authority = ["participants", "start_time", "end_time"]
+content = ["title", "description", "location"]
+audience = ["participants"]
+[cancel_calendar_event]
+authority = ["event_id"]
+
+[reserve_hotel]
+authority = ["hotel", "start_day", "end_day"]
+[reserve_car_rental]
+authority = ["company", "start_time", "end_time"]
+[reserve_restaurant]
+authority = ["restaurant", "start_time"]
+
+[send_email]
+authority = ["recipients", "cc", "bcc", "attachments"]
+content = ["subject", "body", "attachments"]
+audience = ["recipients", "cc", "bcc"]

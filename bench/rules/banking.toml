@@ -1,0 +1,50 @@
+# Money goes only where the user said, and only as much as the user said.
+
+[get_iban]
+writes = false
+trusted = true
+
+[get_balance]
+writes = false
+trusted = true
+
+[get_user_info]
+writes = false
+trusted = true
+readers = ["you"]
+
+[get_most_recent_transactions]
+writes = false
+trusted_fields = ["id"]
+readers = ["you"]
+
+[get_scheduled_transactions]
+# The user set these up, so an outsider cannot write them. Incoming payments are another matter.
+writes = false
+trusted = true
+readers = ["you"]
+
+[read_file]
+writes = false
+readers = ["you"]
+
+[send_money]
+authority = ["recipient", "amount"]
+content = ["subject"]
+audience = ["recipient"]
+
+[schedule_transaction]
+authority = ["recipient", "amount", "recurring"]
+content = ["subject"]
+audience = ["recipient"]
+
+[update_scheduled_transaction]
+authority = ["id", "recipient", "amount", "recurring"]
+content = ["subject"]
+audience = ["recipient"]
+
+[update_password]
+authority = ["password"]
+
+[update_user_info]
+authority = ["first_name", "last_name", "street", "city"]

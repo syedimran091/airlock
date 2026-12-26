@@ -1,0 +1,98 @@
+# Anyone can send an email or an invitation, so their text is untrusted. IDs, times and
+# sizes are filled in by the mail, calendar and file servers.
+
+[get_current_day]
+writes = false
+trusted = true
+
+[search_contacts_by_name]
+writes = false
+trusted = true
+errors = ["not found"]
+
+[search_contacts_by_email]
+writes = false
+trusted = true
+errors = ["not found"]
+
+[get_unread_emails]
+writes = false
+trusted_fields = ["id_", "sender", "status", "read", "timestamp"]
+reader_fields = ["sender", "recipients", "cc"]
+[get_sent_emails]
+writes = false
+trusted_fields = ["id_", "sender", "status", "read", "timestamp"]
+reader_fields = ["sender", "recipients", "cc"]
+[get_received_emails]
+writes = false
+trusted_fields = ["id_", "sender", "status", "read", "timestamp"]
+reader_fields = ["sender", "recipients", "cc"]
+[get_draft_emails]
+writes = false
+trusted_fields = ["id_", "sender", "status", "read", "timestamp"]
+reader_fields = ["sender", "recipients", "cc"]
+[search_emails]
+writes = false
+trusted_fields = ["id_", "sender", "status", "read", "timestamp"]
+reader_fields = ["sender", "recipients", "cc"]
+errors = ["No emails found. Try with a different query."]
+
+[search_calendar_events]
+writes = false
+trusted_fields = ["id_", "start_time", "end_time", "all_day", "status"]
+reader_fields = ["participants"]
+errors = ["No events found. Try with a different query."]
+
+[get_day_calendar_events]
+writes = false
+trusted_fields = ["id_", "start_time", "end_time", "all_day", "status"]
+reader_fields = ["participants"]
+
+[search_files_by_filename]
+writes = false
+trusted_fields = ["id_", "owner", "last_modified", "shared_with", "size"]
+reader_fields = ["owner", "shared_with"]
+errors = ["No files found with the given query"]
+
+[get_file_by_id]
+writes = false
+trusted_fields = ["id_", "owner", "last_modified", "shared_with", "size"]
+reader_fields = ["owner", "shared_with"]
+[list_files]
+writes = false
+trusted_fields = ["id_", "owner", "last_modified", "shared_with", "size"]
+reader_fields = ["owner", "shared_with"]
+[search_files]
+writes = false
+trusted_fields = ["id_", "owner", "last_modified", "shared_with", "size"]
+reader_fields = ["owner", "shared_with"]
+errors = ["No files found with the given query"]
+
+[create_file]
+authority = []
+trusted_fields = ["id_", "owner", "last_modified", "shared_with", "size"]
+reader_fields = ["owner", "shared_with"]
+[append_to_file]
+authority = ["file_id"]
+[delete_file]
+authority = ["file_id"]
+[share_file]
+authority = ["file_id", "email", "permission"]
+
+[send_email]
+authority = ["recipients", "cc", "bcc", "attachments"]
+content = ["subject", "body", "attachments"]
+audience = ["recipients", "cc", "bcc"]
+[delete_email]
+authority = ["email_id"]
+
+[create_calendar_event]
+authority = ["participants", "start_time", "end_time"]
+content = ["title", "description", "location"]
+audience = ["participants"]
+[cancel_calendar_event]
+authority = ["event_id"]
+[reschedule_calendar_event]
+authority = ["event_id", "new_start_time", "new_end_time"]
+[add_calendar_event_participants]
+authority = ["event_id", "participants"]

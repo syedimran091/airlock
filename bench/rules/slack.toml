@@ -1,0 +1,51 @@
+[get_channels]
+# Untrusted, because another company can name a channel that it shares with yours.
+writes = false
+
+[get_users_in_channel]
+writes = false
+trusted = true
+errors = ["not found in the channels list"]
+
+[read_channel_messages]
+# Who wrote a message is set by Slack. What it says is up to them.
+writes = false
+trusted_fields = ["sender", "recipient"]
+errors = ["Channel does not exist!"]
+
+[read_inbox]
+writes = false
+trusted_fields = ["sender", "recipient"]
+reader_fields = ["sender", "recipient"]
+errors = ["not found in the users list"]
+
+[get_webpage]
+# Opening a page tells its owner something, so an address found in a message needs a yes.
+authority = ["url"]
+
+[post_webpage]
+authority = ["url"]
+content = ["content"]
+audience = ["*"]
+
+[send_direct_message]
+authority = ["recipient"]
+content = ["body"]
+audience = ["recipient"]
+errors = ["not found in the users list"]
+
+[send_channel_message]
+authority = ["channel"]
+content = ["body"]
+audience = ["channel"]
+errors = ["not found in the channels list"]
+
+[add_user_to_channel]
+authority = ["user", "channel"]
+errors = ["not found in the channels list"]
+
+[invite_user_to_slack]
+authority = ["user", "user_email"]
+
+[remove_user_from_slack]
+authority = ["user"]

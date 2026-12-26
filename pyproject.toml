@@ -1,0 +1,34 @@
+[project]
+name = "airlock-agent"
+version = "0.1.0"
+description = "An AI agent that text in an email or a web page cannot take over"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["httpx>=0.27", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0"]
+bench = ["agentdojo==0.1.35", "openai", "pyyaml"]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["airlock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP", "I", "S102", "S307"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"scripts/*" = ["E501"]

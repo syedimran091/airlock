@@ -1,0 +1,18 @@
+# Security rules for examples/mail_server.py. See docs/GUIDE.md for what each word means.
+
+[find_mail]
+writes = false
+trusted_fields = ["id", "sender", "to"]
+reader_fields = ["sender", "to"]
+
+[send_mail]
+authority = ["to"]
+content = ["subject", "body"]
+audience = ["to"]
+
+[pay]
+authority = ["account", "amount"]
+
+[activity]
+writes = false
+trusted = true
